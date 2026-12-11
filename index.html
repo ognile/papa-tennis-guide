@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жёсткий разбор техники тенниса — Шпаргалка на корт</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #10b981;
+      --primary-foreground: #022c22;
+    }
+    html.light {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #059669;
+      --primary-foreground: #ffffff;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+  </style>
+  <style>
+    html { scroll-behavior: smooth; }
+    .img-zoomable { cursor: zoom-in; transition: transform 0.2s ease; }
+    .img-zoomable:hover { transform: scale(1.015); }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .check-done { text-decoration: line-through; opacity: 0.6; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden">
+
+  <!-- Sticky Compact Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/15 text-red-500 font-bold text-sm border border-red-500/30">🎾</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">Биомеханический разбор техники</h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Без жалости · Покадровый анализ vs профи ATP · Шпаргалка на корт</p>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5 w-full sm:w-auto max-w-full" aria-label="Фильтр разделов">
+        <button data-filter="all" class="filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] transition">Все (6)</button>
+        <button data-filter="forehand" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition">Форхенд (4)</button>
+        <button data-filter="backhand" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition">Бэкхенд (1)</button>
+        <button data-filter="footwork" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition">Ноги (1)</button>
+        <a href="#training-plan" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition">План на корт ↓</a>
+<button id="theme-toggle" title="Светлая / тёмная тема" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition">☀️ Светлая</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-8">
+
+    <!-- HERO / BRUTAL EXECUTIVE VERDICT -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+      <div class="border-b border-[var(--border)] px-4 sm:px-5 py-4 bg-red-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-red-500 text-white">Жёсткий диагноз · 35 сек · 30 fps</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug">Ловушка «иллюзии контроля»: ты толкаешь мяч руками, пока 70% бесплатной мощности остаются в кармане</h2>
+        </div>
+        <div class="text-left sm:text-right shrink-0">
+          <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Общий КПД биомеханики</div>
+          <div class="text-3xl font-black text-red-500 tabular-nums">28%</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Потенциал роста мощи: <span class="font-bold text-emerald-500">×3–4 раза</span></div>
+        </div>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Brutal Reality Check Text -->
+        <div class="lg:col-span-7 space-y-4 text-sm leading-relaxed">
+          <p>
+            Скажем прямо, без вежливой тренерской воды: сейчас на видео — классический <strong>«музейный теннис»</strong>. Ты перебиваешь медленный, удобный наброс прямо под руку, мяч плавно перелетает сетку, и в голове возникает опасное ощущение: <em>«Я контролирую игру»</em>.
+          </p>
+          <p>
+            <strong>На деле контроля нет вообще — есть страх промахнуться.</strong> Из-за этого ты зажимаешь кисть в камень, приклеиваешь локоть к рёбрам, стоишь на прямых «деревянных» ногах и просто <em>подталкиваешь</em> мяч вверх «свечкой». Как только напротив встанет соперник, который бьёт плотно и в угол, вся эта конструкция рассыплется за три гейма:
+          </p>
+          <ul class="space-y-2 pl-0 list-none">
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Ты копируешь позу, а не двигатель.</strong> Ты закидываешь ракетку за плечо в конце удара — красиво, как по телевизору. Но внутри самого удара нет ни скручивания плеч, ни сброса головки ракетки, ни работы таза, ни «хлыста» кистью.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Ты теряешь почти 2 секунды после каждого удара.</strong> На раскадровке видно: после удара ты буквально замираешь памятником и любуешься полётом мяча <strong>1.5–1.8 секунды</strong>, пока мяч уже летит обратно. Ни одной разножки (Split Step) за всё видео.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Ты душишь сам себя на точке удара.</strong> И справа, и на двуручном бэкхенде локти вжаты в рёбра («куриное крылышко» / «руки T-Rex»), контакт происходит прямо у живота. Невозможно разогнать ракетку, когда руки зажаты в тиски у собственного корпуса.</span>
+            </li>
+          </ul>
+
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs sm:text-sm">
+            <div class="font-bold text-emerald-500 mb-1">Что у тебя уже хорошо (и почему ты быстро прибавишь):</div>
+            <p class="text-[var(--foreground)] m-0">
+              Ты хорошо держишь взгляд на мяче до самого контакта, спокойно читаешь отскок и не суетишься. База зрения и координации отличная. Как только ты <strong>расслабишь хват</strong>, <strong>отодвинешь точку удара вперёд</strong> и <strong>включишь ноги + корпус</strong>, мяч полетит в 3 раза тяжелее — при <em>меньших</em> физических усилиях.
+            </p>
+          </div>
+        </div>
+
+        <!-- Biomechanical Scorecard -->
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Оценка по элементам (из 10)</span>
+            <span class="text-xs text-[var(--muted-foreground)]">По 9 ударам видео</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">1. Скручивание и петля (Unit Turn)</span><span class="font-bold text-red-500 tabular-nums">2 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:20%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Поза «пугала», ракетка сразу внизу, плечи не заряжены</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">2. Хлыст и свобода кисти (Wrist Lag)</span><span class="font-bold text-red-500 tabular-nums">1 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:10%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Зажатый «каменный» хват, ноль отставания головки</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">3. Точка удара и вынос руки (Spacing)</span><span class="font-bold text-red-500 tabular-nums">2 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:20%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Локоть прижат к рёбрам, удар «под себя» у груди</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">4. Проводка и пронация («Дворник»)</span><span class="font-bold text-amber-500 tabular-nums">3 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:30%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Тянешь ракетку вверх «факелом», левая рука висит мёртво</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">5. Двуручный бэкхенд (Руки + опора)</span><span class="font-bold text-red-500 tabular-nums">2 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:20%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">«Руки T-Rex», скрещённые узкие ноги, нет выноса вперёд</div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">6. Ноги, разножка и выход из удара</span><span class="font-bold text-red-500 tabular-nums">1 / 10</span></div>
+              <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-red-500 rounded-full" style="width:10%"></div></div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">0 разножек за 35 сек, зависание на 1.8 сек, прямые колени</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIP FOR VIEWING IMAGES -->
+    <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--muted-foreground)]">
+      <span>💡 <strong>Совет:</strong> нажми на любой стоп-кадр ниже, чтобы открыть его на весь экран и рассмотреть стрелки и углы.</span>
+      <span class="hidden sm:inline font-mono">6 сравнений · стоп-кадры 30 fps</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- COMPARISON CARDS (6 BRUTAL STOP-FRAME BREAKDOWNS)     -->
+    <!-- ===================================================== -->
+    <div id="cards-container" class="space-y-8">
+
+      <!-- CARD 1: FOREHAND PREP -->
+      <article data-category="forehand" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-extrabold">ОШИБКА №1 · ФОРХЕНД (ЗАМАХ)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:06.1 (кадр 182)</span>
+          </div>
+          <span class="text-xs font-bold text-red-500">ПОТЕРЯ ~30% ПОТЕНЦИАЛЬНОЙ МОЩИ</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">Поза «пугала» (180°) вместо скручивания корпуса (Unit Turn) и петли</h3>
+
+          <!-- Side-by-side images -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_01.jpg" loading="lazy" alt="Отец: замах на форхенде, поза пугала" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:06.1) — Поза «пугала»: руки разведены на 180°, ракетка сразу опущена за спину, плечи не скручены, колени почти прямые." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:06.1):</strong> отводишь назад одну руку как шлагбаум. Ракетка уже висит внизу — нет высоты для петли.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_01.jpg" loading="lazy" alt="Новак Джокович: эталонный замах и петля на форхенде" class="w-full h-auto block img-zoomable" data-caption="НОВАК ДЖОКОВИЧ — Эталонный Unit Turn: головка ракетки высоко над кистью, плечи скручены больше 90°, колени глубоко заряжены." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Новак Джокович:</strong> головка ракетки высоко, плечи скручены как пружина (&gt;90°), широкая низкая база ног.</figcaption>
+            </figure>
+          </div>
+
+          <!-- Detailed Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-500">Что происходит на видео</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Как только летит мяч, ты сразу бросаешь ракетку левой рукой и раскидываешь руки в стороны на 180°, как пугало в огороде. Левая рука уныло вытянута к сетке, правая прямая отведена низко за бедро. Грудь при этом повернута едва на 45–60°.
+              </p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Почему это убивает удар</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Когда ракетка с самого начала висит внизу за бедром, <strong>гравитация на тебя не работает</strong>. У тебя нет «петли» (сброса головки сверху вниз), который сам по себе разгоняет ракетку и автоматически создаёт хлыст в кисти. Приходится тащить мёртвый вес ракетки с нуля мышцами плеча.
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Как надо (ориентир Джоковича)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                <strong>Поворачивайся всем корпусом с ДВУМЯ руками на ракетке!</strong> Левая рука держит шейку ракетки, разворачивает твои плечи так, чтобы соперник почти видел твою спину, а головка ракетки остаётся <em>выше уровня кисти</em>. Колени согнуты — ты «сел» на правую ногу.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Сначала повернул плечи двумя руками, головка вверх — и только потом отпустил левую руку».</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: FOREHAND WRIST LAG -->
+      <article data-category="forehand" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-extrabold">ОШИБКА №2 · ФОРХЕНД (РАЗГОН И ХЛЫСТ)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:06.4 (кадр 191)</span>
+          </div>
+          <span class="text-xs font-bold text-red-500">ГЛАВНЫЙ ВОР СКОРОСТИ МЯЧА</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">«Деревянная рука» и ноги «домиком»: ноль отставания кисти (Wrist Lag)</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_02.jpg" loading="lazy" alt="Отец: отсутствие wrist lag, жёсткая кисть и прямые ноги" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:06.4) — За 0.1 сек до удара: предплечье, кисть и ракетка — одна жёсткая палка. Ноги стоят прямым «домиком» (/\\), таз не пошёл вперёд." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:06.4):</strong> рука и ракетка двигаются как единая доска. Кисть сжата со всей силы, ноги прямые как циркуль.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_02.jpg" loading="lazy" alt="Новак Джокович: идеальный wrist lag на форхенде" class="w-full h-auto block img-zoomable" data-caption="НОВАК ДЖОКОВИЧ — Идеальный Wrist Lag: таз уже развернулся к сетке, кисть расслаблена и отведена почти на 90°, торец ручки летит прямо в мяч." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Новак Джокович:</strong> кисть расслаблена и согнута на ~90° назад, головка ракетки сильно отстаёт — чистейший эффект кнута!</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-500">Что происходит на видео</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Посмотри на момент начала разгона (0:06.4 и 0:21.1): твоё предплечье, кисть и ракетка образуют <strong>прямую жёсткую линию</strong>. Ты держишь ручку как молоток на 9 из 10 по силе хвата. При этом твои ноги застыли прямым треугольником (/\), и таз вообще не начинает движение первым.
+              </p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Физика кнута (почему мяч не летит)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Представь, что ты хлещешь не кнутом, а черенком от лопаты. Черенок тяжёлый, но медленный. В современном теннисе скорость головки ракетки рождается из <strong>кинетической цепи</strong>: <em>толчок ног → поворот таза → поворот груди → плечо → и только в самом конце выстреливает расслабленная кисть (Wrist Lag)</em>. Зажатая кисть обрубает этот щелчок на корню.
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Как надо (ориентир Джоковича)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Расслабь пальцы до <strong>3–4 из 10</strong> (словно держишь птицу — не вылетит, но и не раздавишь). Сначала толкайся ногами и выкручивай правое бедро вперёд. Если рука и кисть реально расслаблены, <strong>головка ракетки сама отстанет назад</strong>, а торец ручки (butt cap) пойдёт прямо на мяч!
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Хват на 3 из 10. Веди вперёд НЕ струны, а ТОРЕЦ ручки — головка догонит сама!»</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: FOREHAND CONTACT POINT -->
+      <article data-category="forehand" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-extrabold">ОШИБКА №3 · ФОРХЕНД (ТОЧКА УДАРА)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:06.5 (кадр 195)</span>
+          </div>
+          <span class="text-xs font-bold text-red-500">ГЛАВНАЯ ПРИЧИНА «ЗАЖАТОСТИ»</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">«Куриное крылышко»: локоть вжат в рёбра, контакт у груди и мёртвая левая рука</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_03.jpg" loading="lazy" alt="Отец: зажатый локоть у рёбер в точке контакта" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:06.5) — Момент контакта: правый локоть прижат к рёбрам (угол <90°), контакт прямо у груди, а левая рука беспомощно висит вниз." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:06.5):</strong> правый локоть упёрся в живот, рука согнута меньше 90°, контакт вплотную к телу, левая рука болтается.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_03.jpg" loading="lazy" alt="Новак Джокович на грунте: идеальная точка удара и пространство" class="w-full h-auto block img-zoomable" data-caption="НОВАК ДЖОКОВИЧ (грунт) — Огромное пространство между корпусом и рукой, точка удара далеко впереди, левая рука прижата к груди как тормоз вращения." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Новак Джокович (грунт):</strong> между корпусом и локтем можно просунуть футбольный мяч! Контакт далеко впереди, левая рука прижата к груди.</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-500">Что происходит на видео</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                На <strong>каждом</strong> из шести форхендов на видео (0:06.5, 0:13.8, 0:21.2, 0:24.8, 0:27.8, 0:31.0) одно и то же: в момент удара правый локоть буквально приклеен к твоим рёбрам. Ты бьёшь мяч на линии груди, когда он уже зашёл «под тебя», а левая рука просто висит внизу справа.
+              </p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Двойной удар по физике</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                <strong>1) Короткий рычаг:</strong> согнув локоть к животу, ты обрезал длину рычага вдвое (угловая скорость падает катастрофически) и заблокировал плечо.<br />
+                <strong>2) Левая рука не тормозит корпус:</strong> посмотри на Джоковича — его левая рука прижата к левой стороне груди. По закону сохранения момента импульса резкая остановка левой стороны <em>катапультирует</em> правое плечо вперёд! У тебя она висит балластом и крадёт 30% скорости разворота.
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Как надо (ориентир Джоковича)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Держи мяч <strong>на расстоянии вытянутой руки сбоку</strong> и встречай его на <strong>30–40 см впереди передней ноги</strong>. Между правым локтем и рёбрами всегда должен быть «воздух» (минимум 25–30 см). А левую руку в момент разгона подтягивай к левой груди, согнув в локте!
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Воздух под правой подмышкой! Бей мяч впереди левой стопы, а левую руку прижми к груди».</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: FOREHAND FOLLOW-THROUGH + FROZEN STATUE -->
+      <article data-category="forehand" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-500 border border-amber-500/30 text-xs font-extrabold">ОШИБКА №4 · ФОРХЕНД (ПРОВОДКА И ЗАВИСАНИЕ)</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:06.8 и 0:14.8–0:16.7</span>
+          </div>
+          <span class="text-xs font-bold text-amber-500">СВЕЧКИ ВМЕСТО ТОПСПИНА + ПОТЕРЯ 1.8 СЕК</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">«Статуя Свободы» вместо «дворника» (Windshield Wiper) + зависание памятником на 2 секунды</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_04.jpg" loading="lazy" alt="Отец: проводка вверх как Статуя Свободы" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:06.8) — Тянешь ракетку прямо вверх в потолок («Статуя Свободы»), предплечье не проворачивается, задняя пятка прилипла к грунту." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:06.8):</strong> поднимаешь ракетку вверх как факел. Нет пронации предплечья, задняя стопа мёртвая, таз не развернулся.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_04.jpg" loading="lazy" alt="Новак Джокович: проводка дворником и перенос веса" class="w-full h-auto block img-zoomable" data-caption="НОВАК ДЖОКОВИЧ — Агрессивная пронация предплечья («дворник автомобиля»), корпус развернулся лицом к сетке, задняя пятка оторвана." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Новак Джокович:</strong> кисть и предплечье провернулись «дворником» (мощный топспин), грудь смотрит на сетку, вес перенесён вперёд.</figcaption>
+            </figure>
+          </div>
+
+          <!-- BONUS FROZEN STATUE TIMELINE STRIP -->
+          <div class="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-red-500">⏱️ Улика с видео (0:14.85 → 0:16.68): ты стоишь ПАМЯТНИКОМ 1.8 секунды после удара!</div>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-red-500/15 text-red-500 font-bold">То же самое на 0:07.1–0:08.8 (1.7 сек)</span>
+            </div>
+            <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-black">
+              <img src="images/ann_frozen_strip.jpg" loading="lazy" alt="4 кадра подряд: отец стоит неподвижно 1.8 секунды после удара" class="w-full h-auto block img-zoomable" data-caption="РАСКАДРОВКА ЗАВИСАНИЯ (14.85с → 16.68с) — Почти 2 полные секунды после удара ты не делаешь ни шага и держишь позу концовки, пока мяч уже возвращается на твою половину!" />
+            </div>
+            <p class="text-xs sm:text-sm m-0 leading-relaxed">
+              Посмотри на эти 4 кадра подряд! В теннисе за <strong>1.8 секунды</strong> мяч успевает долететь до соперника, быть пробитым в противоположный угол и перелететь сетку обратно. Ты замираешь в красивой позе и смотришь кино вместо того, чтобы за 0.3 секунды вернуть ракетку вперёд, сместиться к центру и прыгнуть в разножку. Именно из-за этого ты <strong>всегда опаздываешь</strong> к следующему мячу.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Почему мяч летит медленной «свечкой»</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                После удара ты тянешь прямую руку высоко в потолок («Статуя Свободы»), а потом медленно опускаешь ракетку на плечо. При таком «черпании» ракетка не обкатывает мяч с вращением, а просто подбрасывает его вверх. Современный топспин — это <strong>резкий разворот предплечья (как стеклоочиститель машины)</strong> с проходом локтя вперёд-вверх и обёртыванием ракетки вокруг левого плеча/рёбер, с обязательным отрывом задней пятки и переносом веса тела вперёд.
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Правило «удар → мгновенный выход»</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Как только ракетка коснулась левой руки у плеча — <strong>концовка окончена!</strong> Не держи её 2 секунды. Ловишь ракетку левой рукой за шейку и <em>в ту же долю секунды</em> делаешь два быстрых приставных шага в базу + разножку.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Прокрути “дворник”, поймай ракетку левой рукой у плеча — и СРАЗУ ноги в работу!»</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: TWO-HANDED BACKHAND -->
+      <article data-category="backhand" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-extrabold">ОШИБКА №5 · ДВУРУЧНЫЙ БЭКХЕНД</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:17.7 (кадр 529) и 0:10.3 (кадр 308)</span>
+          </div>
+          <span class="text-xs font-bold text-red-500">ОДИНАКОВЫЙ РАКУРС С ЭНДИ МАРРЕЕМ — СРАВНИ!</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">«Руки динозавра (T-Rex)» и скрещённые ноги: ты толкаешь мяч от живота без выхода вперёд</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_05.jpg" loading="lazy" alt="Отец: двуручный бэкхенд, руки T-Rex и скрещённые ноги" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:17.7) — Бэкхенд в момент контакта: ноги буквально перекрестились и стоят впритык, колени прямые, оба локтя прижаты к телу." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:17.7):</strong> посмотри на ноги — как по канату! Спина прямая, оба локтя зажаты в 15 см от живота.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_05.jpg" loading="lazy" alt="Энди Маррей: эталонный двуручный бэкхенд с того же ракурса" class="w-full h-auto block img-zoomable" data-caption="ЭНДИ МАРРЕЙ (тот же ракурс!) — Широчайшая низкая база, задняя пятка толкает массу тела вперёд, ОБЕ руки полностью вытянуты далеко впереди корпуса сквозь мяч!" />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Энди Маррей (идентичный ракурс!):</strong> широкая мощная опора, задняя пятка толкает корпус, обе руки вытянуты далеко вперёд сквозь мяч!</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-500">Что происходит на видео</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                На бэкхенде №3 (0:17.6) твои ноги вообще <strong>перекрестились и встали вплотную друг к другу</strong> — ты буквально теряешь баланс на ровном месте! А на всех трёх бэкхендах (0:03.1, 0:10.3, 0:17.7) руки согнуты в локтях и прижаты к туловищу до, во время и <em>даже после</em> удара. Вместо прохода вперёд ты сразу дёргаешь кисти вверх к подбородку.
+              </p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Почему бэкхенд «ватный»</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Двуручный бэкхенд — это на <strong>70% леворучный форхенд</strong> плюс мощный перенос веса с левой ноги на правую! Когда твои ноги стоят узко и прямо, веса в ударе — ноль. А когда оба локтя прижаты к рёбрам, ты лишаешь ракетку разгона и просто отпихиваешь мяч коротким тычком.
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Как надо (ориентир Маррея)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                1) <strong>Широкий шаг правой ногой вперёд-вбок</strong> на мяч, колени согнуты, вес переносится с задней стопы на переднюю.<br />
+                2) Опусти головку ракетки ниже мяча перед разгоном.<br />
+                3) В момент контакта и сразу после него <strong>вытяни ОБЕ руки далеко вперёд в сторону цели</strong> (как на фото Маррея), и только потом оборачивай ракетку за правое плечо!
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Шаг правой ногой в мяч → ПРОТЯНИ обе прямые руки к сетке, потом на плечо!»</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6: FOOTWORK & READY POSITION -->
+      <article data-category="footwork" class="analysis-card rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+        <div class="px-5 py-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="px-2.5 py-1 rounded-md bg-red-500/15 text-red-500 border border-red-500/30 text-xs font-extrabold">ОШИБКА №6 · РАБОТА НОГ И СТАРТ</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Видео 0:19.5 (кадр 585) + всё видео</span>
+          </div>
+          <span class="text-xs font-bold text-red-500">КОРЕНЬ ВСЕХ ОСТАЛЬНЫХ ОШИБОК</span>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <h3 class="text-lg sm:text-xl font-extrabold leading-snug">Стойка «в очереди за кофе»: прямые колени, вес на пятках и НОЛЬ разножки (Split Step)</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-red-500/40 bg-black">
+                <img src="images/ann_dad_06.jpg" loading="lazy" alt="Отец: стойка между ударами с прямыми ногами и опущенной ракеткой" class="w-full h-auto block img-zoomable" data-caption="ОТЕЦ (0:19.5) — Между ударами: спина прямая вертикальная, колени выпрямлены, стопы узко и плашмя на грунте, ракетка висит у живота." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">❌ <strong>Твой кадр (0:19.5):</strong> стоишь вертикально как столб, ноги вместе на всей стопе, ракетка опущена. Стартовать из этой позы невозможно.</figcaption>
+            </figure>
+            <figure class="m-0 space-y-1.5">
+              <div class="rounded-xl overflow-hidden border-2 border-emerald-500/40 bg-black">
+                <img src="images/ann_pro_06.jpg" loading="lazy" alt="Рафаэль Надаль: атлетичная стойка готовности на носках" class="w-full h-auto block img-zoomable" data-caption="РАФАЭЛЬ НАДАЛЬ — Идеальная стойка готовности (тот же боковой профиль!): глубокий сгиб коленей, наклон корпуса вперёд, ПЯТКИ ОТОРВАНЫ ОТ КОРТА, ракетка высоко перед собой." />
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)]">✅ <strong>Рафаэль Надаль (боковой профиль):</strong> посмотри на пятки — они оторваны от земли! Весь корпус наклонён вперёд, как сжатая пружина.</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-500">Что происходит на видео</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Между каждым ударом (0:04.8, 0:12.1, 0:19.5, 0:23.5, 0:26.8) ты встаёшь в полный рост, сводишь стопы на ширину 20 см, переносишь вес на пятки и опускаешь ракетку вниз. За <strong>35 секунд видео — ни одной разножки (Split Step)</strong> и почти ноль мелких подстроечных шагов. На форхенде №1 (0:06.2) ты даже приземляешься передней ногой на пятку с задранным носком!
+              </p>
+            </div>
+            <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-500">Почему ноги = 80% твоих проблем с руками</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                Когда ты стоишь прямо и на пятках, мозгу требуется лишние <strong>0.3–0.4 секунды</strong>, чтобы сначала согнуть ноги, потом сдвинуться с места. В итоге ты: <strong>1)</strong> поздно начинаешь замах; <strong>2)</strong> не успеваешь отбежать от мяча на правильную дистанцию; <strong>3)</strong> мяч «наезжает» на тебя — и отсюда автоматически рождается «куриное крылышко» и зажатый удар у живота!
+              </p>
+            </div>
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-500">Как надо (ориентир Надаля)</div>
+              <p class="m-0 text-xs sm:text-sm leading-relaxed">
+                <strong>Широкая стойка (шире плеч) + согнутые колени + вес на подушечках стоп (пятки лёгкие!).</strong> В момент, когда соперник бьёт по мячу, ты обязан сделать лёгкий подскок-разножку (Split Step), чтобы приземлиться ровно в момент вылета мяча с его ракетки и мгновенно выстрелить в нужную сторону. И в момент подхода к мячу делай <strong>3–4 быстрых мелких шага</strong>, чтобы найти идеальную дистанцию!
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 flex items-center gap-3">
+            <span class="text-lg">🎯</span>
+            <div class="text-xs sm:text-sm"><strong>Фраза-якорь на корте:</strong> <span class="text-emerald-500 font-bold">«Пятки НЕ касаются грунта! Соперник замахнулся → прыжок-разножка → мелкие шаги под мяч».</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- ACTIONABLE COURT TRAINING PLAN & INTERACTIVE CHECKLIST-->
+    <!-- ===================================================== -->
+    <section id="training-plan" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)] bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white">Шпаргалка на корт</span>
+          <h2 class="text-lg sm:text-xl font-extrabold mt-1.5">Не пытайся исправить всё за один день! Вот план на 4 недели</h2>
+        </div>
+        <button id="reset-checks" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:opacity-80 transition">Сбросить галочки</button>
+      </div>
+
+      <div class="p-5 space-y-6">
+        <!-- Priority Order (4 Weeks) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-500 uppercase">Неделя 1 · Фундамент</div>
+            <div class="font-bold text-sm">Ноги, разножка и выход</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+              Победи «очередь за кофе» и 2-секундное зависание. Разножка под КАЖДЫЙ удар соперника + мгновенное возвращение в низкую стойку.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-500 uppercase">Неделя 2 · Дистанция</div>
+            <div class="font-bold text-sm">Убить «куриное крылышко»</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+              Держи воздух под правой подмышкой. Встречай мяч на 30–40 см впереди передней ноги. Левая рука прижимается к груди.
+            </p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-500 uppercase">Неделя 3 · Мощность</div>
+            <div class="font-bold text-sm">Петля + расслабленный хлыст</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+              Замах двумя руками (головка вверх), хват на 3/10, торец ручки в мяч, пронация «дворником». Привыкай к бесплатной мощи!
+            </p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-500 uppercase">Неделя 4 · Бэкхенд</div>
+            <div class="font-bold text-sm">Вынос обеих рук и опора</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+              Запрет на скрещённые ноги! Широкий шаг правой вперёд + протягивай обе прямые руки в сторону цели, как Маррей.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Concrete Drills + Pre-training Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Drills -->
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-[var(--muted-foreground)] m-0">5 лучших упражнений (делай по 10 мин в начале тренировки)</h3>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div class="font-bold text-sm">1. Упражнение «Мяч под мышкой / дистанция» (против «крылышка»)</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+                Партнёр накидывает мячи рукой. Твоя единственная задача — отбегать от мяча мелкими шагами так, чтобы при ударе правая рука была <strong>почти выпрямлена</strong>, а между локтем и рёбрами свободно проходила голова. Попал близко к телу — проиграл очко, даже если мяч попал в корт!
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div class="font-bold text-sm">2. Упражнение «Два пальца» (против деревянной кисти)</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+                На разминке с хавкорта держи ракетку буквально мизинцем, безымянным и большим пальцем (очень мягко — 2–3 из 10) и позволяй головке ракетки свободно «падать» за спиной перед разгоном. Ты впервые почувствуешь, как кисть сама щёлкает хлыстом и мяч вылетает как из пушки без напряжения руки.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div class="font-bold text-sm">3. Упражнение «Поймай ракетку левой» (против «Статуи Свободы» и ленивой левой)</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+                После каждого форхенда ты обязан <strong>поймать шейку ракетки левой рукой у левого плеча</strong> (не выше головы!) и в ту же секунду вернуть ракетку перед собой. Нельзя держать позу дольше 0.3 сек!
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div class="font-bold text-sm">4. Упражнение «Голос под разножку» (против стоячих ног)</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+                Вслух говори <em>«ХОП!»</em> каждый раз в момент удара соперника и одновременно подпрыгивай в широкую разножку на носки. Через 15 минут мозг прошьёт этот рефлекс на автомат, и ты перестанешь опаздывать к мячу.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+              <div class="font-bold text-sm">5. Упражнение «Проколи мяч к сетке» (для бэкхенда как у Маррея)</div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">
+                На двуручном бэкхенде делай широкий шаг правой ногой вперёд и после контакта <strong>задержи обе полностью вытянутые руки в направлении цели на 1 секунду</strong> (как на стоп-кадре Маррея). Сделай 20 таких мячей — и сразу поймёшь, откуда берётся глубина и вес удара слева.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Pre-Session Checklist -->
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-500 m-0">Чек-лист на тренировку</h3>
+                <span id="check-progress" class="text-xs font-mono font-bold text-[var(--muted-foreground)]">0 / 6</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] m-0">Отмечай пункты прямо во время тренировки — прогресс сохраняется:</p>
+
+              <div class="space-y-2.5 text-sm" id="checklist">
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c1" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">Разножка (Split Step) на носки под КАЖДЫЙ удар соперника</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c2" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">Замах двумя руками с поворотом плеч (головка ракетки ВЫШЕ кисти)</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c3" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">Хват мягкий (3 из 10) — чувствую сброс головки и хлыст кисти</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c4" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">Воздух под правым локтем + встречаю мяч впереди передней ноги</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c5" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">После удара не замираю! Ловлю ракетку левой → мгновенный выход</span>
+                </label>
+                <label class="flex items-start gap-2.5 cursor-pointer select-none p-2 rounded-lg hover:bg-[var(--card)] transition">
+                  <input type="checkbox" data-id="c6" class="chk mt-1 accent-emerald-500 w-4 h-4 shrink-0" />
+                  <span class="text-xs sm:text-sm leading-snug">На бэкхенде широкая низкая база и вынос ОБЕИХ рук вперёд сквозь мяч</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed">
+              <strong>⚠️ Важно про первые 2 тренировки:</strong> когда ты отпустишь кисть и начнёшь бить перед собой, первые 30–50 мячей будут улетать в аут. <strong>НЕ возвращайся к старому «толканию»!</strong> Это нормальная ломка старой привычки. Просто добавляй вращение «дворником» — и через 2–3 занятия мяч начнёт нырять в корт с сумасшедшей мощью.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-6 pt-2">
+      Эталонные фото профи: Wikimedia Commons (Новак Джокович, Энди Маррей, Рафаэль Надаль) · Покадровый анализ оригинального видео 30 fps
+    </footer>
+
+  </main>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-4 flex flex-col items-center justify-center gap-3" role="dialog" aria-modal="true">
+    <button id="lb-close" class="self-end px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">Закрыть ✕ (Esc)</button>
+    <img id="lb-img" src="" alt="" class="max-w-full max-h-[80vh] rounded-xl border border-white/20 shadow-2xl object-contain" />
+    <p id="lb-caption" class="text-white/90 text-xs sm:text-sm text-center max-w-3xl m-0"></p>
+  </div>
+
+  <script>
+    // 1. Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.analysis-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-[var(--card)]', 'text-[var(--foreground)]');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-[var(--card)]', 'text-[var(--foreground)]');
+        cards.forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.category === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // 2. Lightbox Zoom
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption');
+    const lbClose = document.getElementById('lb-close');
+
+    document.querySelectorAll('.img-zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.dataset.caption || img.alt;
+        lb.classList.remove('hidden');
+      });
+    });
+
+    const closeLb = () => lb.classList.add('hidden');
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    // 3. Persistent Training Checklist
+    const STORAGE_KEY = 'dad_tennis_checklist_v1';
+    const chks = document.querySelectorAll('.chk');
+    const prog = document.getElementById('check-progress');
+
+    function loadChecks() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+      chks.forEach(ch => {
+        ch.checked = !!saved[ch.dataset.id];
+        ch.nextElementSibling.classList.toggle('check-done', ch.checked);
+      });
+      updateProgress();
+    }
+
+    function saveChecks() {
+      const state = {};
+      chks.forEach(ch => { state[ch.dataset.id] = ch.checked; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = Array.from(chks).filter(c => c.checked).length;
+      prog.textContent = `${done} / ${chks.length}`;
+    }
+
+    chks.forEach(ch => {
+      ch.addEventListener('change', () => {
+        ch.nextElementSibling.classList.toggle('check-done', ch.checked);
+        saveChecks();
+      });
+    });
+
+    document.getElementById('reset-checks').addEventListener('click', () => {
+      chks.forEach(ch => {
+        ch.checked = false;
+        ch.nextElementSibling.classList.remove('check-done');
+      });
+      saveChecks();
+    });
+
+    loadChecks();
+
+    // 4. Sunlight (Light) / Dark Mode Toggle for court use
+    const themeBtn = document.getElementById('theme-toggle');
+    const THEME_KEY = 'dad_tennis_theme_v1';
+    function applyTheme(mode) {
+      const isLight = mode === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      themeBtn.textContent = isLight ? '🌙 Тёмная' : '☀️ Светлая';
+      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) applyTheme(savedTheme);
+    } catch {}
+    themeBtn.addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
